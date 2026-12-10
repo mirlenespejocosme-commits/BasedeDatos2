@@ -810,6 +810,10 @@
                 {
                   "nombre": "OPTIMIZACION DE CONSULTAS CON MULTIPLES TABLAS",
                   "archivo": "Modulo_6_Optimizaci_n_de_consultas_con_m_ltiples_tablas.pdf"
+                },
+                {
+                  "nombre": "OPTIMIZACION DE CONSULTAS ANALITICAS Y CONGREGACIONES",
+                  "archivo": "Modulo_7_Optimizaci_n_de_consultas_anal_ticas_y_agregaciones.pdf"
                 }
               ]
             }
