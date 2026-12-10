@@ -671,7 +671,7 @@
           "descripcion": "Auditoría, Monitoreo de Eventos y \nDiagnóstico de Alertas.",
           "carpetas": [
             {
-              "nombre": "ACTIVIDAD 1: Lecciones",
+              "nombre": "ACTIVIDAD 1: Lecciones en Informes",
               "actividades": [
                 {
                   "nombre": "LECCION 1.1",
@@ -684,6 +684,10 @@
                 {
                   "nombre": "LECCION 2.1",
                   "archivo": "Leccion_2_1.html"
+                },
+                {
+                  "nombre": "LECCION 2.2",
+                  "archivo": "Leccion_2_2.html"
                 }
               ]
             }
