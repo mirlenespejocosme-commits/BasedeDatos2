@@ -725,6 +725,10 @@
                 {
                   "nombre": "INFO 1.2",
                   "archivo": "Infografia_1_2.png"
+                },
+                {
+                  "nombre": "INFO 2.1",
+                  "archivo": "Infografia_2_1.png"
                 }
               ]
             }
