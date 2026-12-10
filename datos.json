@@ -794,6 +794,10 @@
                 {
                   "nombre": "DIAGNOSTICOS DE CONSULTAS LENTAS",
                   "archivo": "Modulo_2_Diagn_stico_de_consultas_lentas.pdf"
+                },
+                {
+                  "nombre": "INTRODUCCION A LOS PLANES DE EJECUCIÓN ",
+                  "archivo": "Modulo_3_Introducci_n_a_los_planes_de_ejecuci_n.pdf"
                 }
               ]
             }
