@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lección 6.2 · Configuración práctica de Resource Governor</title><style>:root{--bg:#fff;--fg:#1c2433;--mut:#5b6678;--pri:#1f3a6e;--card:#eef3fb;--bd:#c5d0e4;--code:#f3f4f6;--ok:#1b6e3a;--bad:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#141a26;--fg:#e6ebf5;--mut:#9aa6bd;--pri:#8fb2f0;--card:#1d2638;--bd:#33415c;--code:#0e131d;--ok:#5fd08a;--bad:#ff8a80}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 Arial,sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:860px;margin:auto;padding:18px 16px 50px}.top{color:var(--mut);font-size:.82rem}
+h1{font-size:1.45rem;color:var(--pri);margin:6px 0 2px}h2{font-size:1.15rem;color:var(--pri);margin:26px 0 6px;border-bottom:2px solid var(--bd);padding-bottom:3px}
+h3{font-size:1rem;color:var(--pri);margin:16px 0 4px}.obj,.box{background:var(--card);border-left:4px solid var(--pri);padding:10px 13px;border-radius:6px;margin:10px 0}
+.box b{color:var(--pri)}pre{background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;font-size:.8rem;line-height:1.4}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.85rem;margin:8px 0}th,td{padding:6px 9px;border-bottom:1px solid var(--bd);text-align:left}th{background:var(--card);color:var(--pri)}
+.win{border:1px solid var(--bd);border-radius:8px;overflow:hidden;margin:12px 0}.win .tb{background:var(--pri);color:var(--bg);font-size:.78rem;padding:5px 10px}.win table{margin:0;font-size:.78rem;white-space:nowrap}
+.cap{font-size:.74rem;color:var(--mut);padding:5px 10px}li{margin:4px 0}.q{margin:14px 0}.q b{display:block;margin-bottom:5px}
+.o{display:block;width:100%;text-align:left;margin:4px 0;padding:8px 11px;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:6px;cursor:pointer;font:inherit;font-size:.92rem}
+.o.ok{border-color:var(--ok);color:var(--ok);font-weight:bold}.o.no{border-color:var(--bad);color:var(--bad)}.why{display:none;font-size:.84rem;color:var(--mut);margin-left:4px}
+.nav{display:flex;justify-content:space-between;margin-top:30px;font-size:.9rem}a{color:var(--pri)}</style></head><body><main>
+<div class="top">Base de Datos II · Semana 13 · Tema 6 · UPLA</div><h1>Lección 6.2. Configuración práctica de Resource Governor</h1>
+<div class="obj"><b>Objetivo de aprendizaje:</b> Al finalizar podrás crear pools de recursos, grupos de carga y una función clasificadora para separar la aplicación de GradosTitulos de los reportes, verificar el resultado y revertir la configuración.</div><h2>1. Escenario</h2><p><b>Situación problemática:</b> los reportes de auditoría ejecutados por <b>rpt_GradosTitulos</b> son pesados y hacen lenta la aplicación que usa <b>app_GradosTitulos</b>. Queremos garantizar CPU a la aplicación y limitar los reportes.</p><div class='tw'><table><tr><th>Carga</th><th>Login</th><th>Pool</th><th>Límites</th></tr><tr><td>Aplicación</td><td>app_GradosTitulos</td><td>PoolAplicacion</td><td>MIN 30 % · MAX 80 % de CPU</td></tr><tr><td>Reportes</td><td>rpt_GradosTitulos</td><td>PoolReportes</td><td>MAX 20 % de CPU · 25 % de memoria · MAXDOP 1</td></tr></table></div><div class='box'><b>Advertencia:</b> esta práctica modifica la configuración del servidor. Hazla en una instancia de práctica y no en producción. Los logins del ejemplo deben existir (créalos con CREATE LOGIN y una contraseña segura propia).</div><h2>2. Configuración paso a paso</h2><h3>Paso 1. Crear los pools</h3><pre>USE master;
+GO
+CREATE RESOURCE POOL PoolAplicacion WITH (MIN_CPU_PERCENT = 30, MAX_CPU_PERCENT = 80);
+CREATE RESOURCE POOL PoolReportes   WITH (MIN_CPU_PERCENT = 0,  MAX_CPU_PERCENT = 20, MAX_MEMORY_PERCENT = 25);
+GO</pre><h3>Paso 2. Crear los grupos de carga</h3><pre>CREATE WORKLOAD GROUP GrupoAplicacion USING PoolAplicacion;
+CREATE WORKLOAD GROUP GrupoReportes
+    WITH (MAX_DOP = 1, GROUP_MAX_REQUESTS = 5)
+    USING PoolReportes;
+GO</pre><h3>Paso 3. Crear la función clasificadora (en master)</h3><pre>CREATE FUNCTION dbo.fn_ClasificadorGradosTitulos()
+RETURNS sysname
+WITH SCHEMABINDING
+AS
+BEGIN
+    DECLARE @grupo sysname = N&#x27;default&#x27;;
+    IF SUSER_SNAME() = N&#x27;app_GradosTitulos&#x27;      SET @grupo = N&#x27;GrupoAplicacion&#x27;;
+    ELSE IF SUSER_SNAME() = N&#x27;rpt_GradosTitulos&#x27; SET @grupo = N&#x27;GrupoReportes&#x27;;
+    RETURN @grupo;
+END;
+GO</pre><h3>Paso 4. Activar</h3><pre>ALTER RESOURCE GOVERNOR WITH (CLASSIFIER_FUNCTION = dbo.fn_ClasificadorGradosTitulos);
+ALTER RESOURCE GOVERNOR RECONFIGURE;
+GO</pre><p>La clasificación se aplica a las <b>nuevas conexiones</b>: las sesiones ya abiertas deben reconectarse.</p><h2>3. Verificación</h2><p>Conéctate con cada login, ejecuta una consulta y, desde otra ventana, revisa:</p><pre>SELECT s.session_id, s.login_name, g.name AS grupo, p.name AS pool
+FROM sys.dm_exec_sessions s
+JOIN sys.dm_resource_governor_workload_groups g ON g.group_id = s.group_id
+JOIN sys.dm_resource_governor_resource_pools  p ON p.pool_id  = g.pool_id
+WHERE s.is_user_process = 1;
+
+SELECT name, total_cpu_usage_ms FROM sys.dm_resource_governor_resource_pools;</pre><div class='win'><div class='tb'>Resultado esperado (ilustrativo)</div><div class='tw'><table><tr><th>session_id</th><th>login_name</th><th>grupo</th><th>pool</th></tr><tr><td>55</td><td>app_GradosTitulos</td><td>GrupoAplicacion</td><td>PoolAplicacion</td></tr><tr><td>61</td><td>rpt_GradosTitulos</td><td>GrupoReportes</td><td>PoolReportes</td></tr></table></div><div class='cap'>Imagen ilustrativa con valores ficticios. Para entregar, reemplázala con tu captura real.</div></div><p>Para ver el efecto, ejecuta una consulta pesada con el login de reportes: su consumo de CPU quedará limitado al 20 % <i>cuando haya competencia</i>.</p><h2>4. Revertir la configuración</h2><p>El orden importa: primero se desasocia la función, luego se eliminan grupos y después los pools.</p><pre>ALTER RESOURCE GOVERNOR WITH (CLASSIFIER_FUNCTION = NULL);
+ALTER RESOURCE GOVERNOR RECONFIGURE;
+GO
+DROP FUNCTION dbo.fn_ClasificadorGradosTitulos;
+DROP WORKLOAD GROUP GrupoAplicacion;
+DROP WORKLOAD GROUP GrupoReportes;
+DROP RESOURCE POOL PoolAplicacion;
+DROP RESOURCE POOL PoolReportes;
+ALTER RESOURCE GOVERNOR RECONFIGURE;
+GO</pre><h2>5. Resolución de problemas</h2><ul><li><b>Una sesión no cambia de grupo:</b> reconéctala; la clasificación ocurre al iniciar sesión.</li><li><b>Error por sumas de MIN:</b> la suma de MIN_CPU_PERCENT de los pools no puede superar 100.</li><li><b>Problemas de inicio de sesión por una clasificadora defectuosa:</b> usa la conexión de administrador dedicada (DAC) para desactivarla.</li><li><b>No se nota el límite:</b> el MAX de CPU se aplica con competencia; para un tope estricto existe CAP_CPU_PERCENT.</li></ul><h2>6. Actividad práctica y producto</h2><p><b>Actividad:</b> configura los dos pools, grupos y la clasificadora, verifica con dos logins y revierte al terminar. <b>Producto sugerido:</b> informe con el script, las capturas de la verificación y una tabla «antes/después» del consumo por pool.</p>
+<h2>Evaluación: comprobemos lo aprendido</h2><div class='q' data-a='1'><b>1. ¿Dónde debe crearse la función clasificadora?</b><button class='o'>a) En la base GradosTitulos</button><button class='o'>b) En master</button><button class='o'>c) En msdb</button><button class='o'>d) En tempdb</button><div class='why' data-t="en la base de datos master."></div></div><div class='q' data-a='0'><b>2. ¿Qué comando aplica los cambios de configuración?</b><button class='o'>a) ALTER RESOURCE GOVERNOR RECONFIGURE</button><button class='o'>b) COMMIT</button><button class='o'>c) KILL</button><button class='o'>d) DBCC CHECKDB</button><div class='why' data-t="ALTER RESOURCE GOVERNOR RECONFIGURE."></div></div><div class='q' data-a='0'><b>3. ¿Qué ocurre con las sesiones ya abiertas al activar la clasificadora?</b><button class='o'>a) Siguen en su grupo hasta reconectarse</button><button class='o'>b) Cambian de inmediato</button><button class='o'>c) Se cierran</button><button class='o'>d) Se bloquean</button><div class='why' data-t="la clasificación se aplica solo a conexiones nuevas."></div></div><div class='q' data-a='1'><b>4. Al eliminar la configuración, ¿qué se elimina primero?</b><button class='o'>a) Los pools</button><button class='o'>b) La asociación de la función y luego los grupos</button><button class='o'>c) La base master</button><button class='o'>d) Los logins del servidor</button><div class='why' data-t="primero se desasocia la función y se eliminan los grupos, luego los pools."></div></div><p class="top">Toca una opción para ver si es correcta.</p><div class='nav'><span><a href='Leccion_6_1.html'>← Lección 6.1</a></span><span></span></div></main><script>document.querySelectorAll('.q').forEach(q=>{const a=+q.dataset.a;q.querySelectorAll('.o').forEach((b,i)=>b.onclick=()=>{q.querySelectorAll('.o').forEach((x,j)=>{x.classList.remove('ok','no');if(j==a)x.classList.add('ok')});if(i!=a)b.classList.add('no');const w=q.querySelector('.why');w.style.display='block';w.textContent='Respuesta correcta: '+'abcd'[a]+') '+w.dataset.t})});</script></body></html>
