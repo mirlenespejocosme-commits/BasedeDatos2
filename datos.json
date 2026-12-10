@@ -783,6 +783,15 @@
                   "archivo": "Leccion_1.3_Rendimiento_y_medicion.pdf"
                 }
               ]
+            },
+            {
+              "nombre": "ACTIVIDAD 2: Actividades 14-15",
+              "actividades": [
+                {
+                  "nombre": "FUNDAMENTOS DEL RENDIMIENTOS DE CONSULTAS SQL",
+                  "archivo": "Modulo_1_Fundamentos_del_rendimiento_de_consultas_SQL.pdf"
+                }
+              ]
             }
           ]
         },
