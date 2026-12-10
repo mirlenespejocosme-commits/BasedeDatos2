@@ -676,6 +676,10 @@
                 {
                   "nombre": "LECCION 1.1",
                   "archivo": "Leccion_1_1.html"
+                },
+                {
+                  "nombre": "LECCION 1.2",
+                  "archivo": "Leccion_1_2.html"
                 }
               ]
             }
