@@ -806,6 +806,10 @@
                 {
                   "nombre": "REESTRUCTURACION Y OPTIMIXACION DE CONSULTAS EN SQL",
                   "archivo": "Modulo_5_Reestructuraci_n_y_optimizaci_n_de_consultas_SQL.pdf"
+                },
+                {
+                  "nombre": "OPTIMIZACION DE CONSULTAS CON MULTIPLES TABLAS",
+                  "archivo": "Modulo_6_Optimizaci_n_de_consultas_con_m_ltiples_tablas.pdf"
                 }
               ]
             }
