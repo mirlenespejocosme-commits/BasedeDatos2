@@ -802,6 +802,10 @@
                 {
                   "nombre": "OPTIMIZACION MEDIANTE INDICES",
                   "archivo": "Modulo_4_Optimizaci_n_mediante_ndices.pdf"
+                },
+                {
+                  "nombre": "REESTRUCTURACION Y OPTIMIXACION DE CONSULTAS EN SQL",
+                  "archivo": "Modulo_5_Reestructuraci_n_y_optimizaci_n_de_consultas_SQL.pdf"
                 }
               ]
             }
