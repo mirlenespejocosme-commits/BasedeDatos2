@@ -503,7 +503,7 @@
     },
     {
       "id": "unidad-3",
-      "titulo": "Unidad 3: Seguridad Corporativa, Conectividad de Red y Alta Disponibilidad de Datos\nCapacidad",
+      "titulo": "Unidad 3: Seguridad Corporativa, Conectividad de Red y Alta Disponibilidad de Datos Capacidad",
       "semanas": [
         {
           "id": "u3-s1",
@@ -663,23 +663,28 @@
     },
     {
       "id": "unidad-4",
-      "titulo": "Unidad 4",
+      "titulo": "Unidad 4: Monitoreo de Servidores, Optimización del Desempeño y Recuperación Basada en \nFlashback",
       "semanas": [
         {
           "id": "u4-s1",
-          "titulo": "Semana 1",
-          "descripcion": "Descripción del avance o trabajo de esta semana.",
+          "titulo": "Semana 13",
+          "descripcion": "Auditoría, Monitoreo de Eventos y \nDiagnóstico de Alertas.",
           "carpetas": [
             {
-              "nombre": "Trabajos",
-              "actividades": []
+              "nombre": "ACTIVIDAD 1: Lecciones",
+              "actividades": [
+                {
+                  "nombre": "LECCION 1.1",
+                  "archivo": "Leccion_1_1.html"
+                }
+              ]
             }
           ]
         },
         {
           "id": "u4-s2",
-          "titulo": "Semana 2",
-          "descripcion": "Descripción del avance o trabajo de esta semana.",
+          "titulo": "Semana 14",
+          "descripcion": "Afinamiento y Optimización del \nDesempeño de Consultas (Tuning).",
           "carpetas": [
             {
               "nombre": "Trabajos",
@@ -689,8 +694,8 @@
         },
         {
           "id": "u4-s3",
-          "titulo": "Semana 3",
-          "descripcion": "Descripción del avance o trabajo de esta semana.",
+          "titulo": "Semana 15",
+          "descripcion": "Implementación de Tecnologías de \nRecuperación Flashback.",
           "carpetas": [
             {
               "nombre": "Trabajos",
@@ -700,8 +705,8 @@
         },
         {
           "id": "u4-s4",
-          "titulo": "Semana 4",
-          "descripcion": "Descripción del avance o trabajo de esta semana.",
+          "titulo": "Semana 16",
+          "descripcion": "Sustentación Final e Integración del \nProyecto de la Asignatura.",
           "carpetas": [
             {
               "nombre": "Trabajos",
