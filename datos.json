@@ -790,6 +790,10 @@
                 {
                   "nombre": "FUNDAMENTOS DEL RENDIMIENTOS DE CONSULTAS SQL",
                   "archivo": "Modulo_1_Fundamentos_del_rendimiento_de_consultas_SQL.pdf"
+                },
+                {
+                  "nombre": "DIAGNOSTICOS DE CONSULTAS LENTAS",
+                  "archivo": "Modulo_2_Diagn_stico_de_consultas_lentas.pdf"
                 }
               ]
             }
