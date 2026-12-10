@@ -798,6 +798,10 @@
                 {
                   "nombre": "INTRODUCCION A LOS PLANES DE EJECUCIÓN ",
                   "archivo": "Modulo_3_Introducci_n_a_los_planes_de_ejecuci_n.pdf"
+                },
+                {
+                  "nombre": "OPTIMIZACION MEDIANTE INDICES",
+                  "archivo": "Modulo_4_Optimizaci_n_mediante_ndices.pdf"
                 }
               ]
             }
