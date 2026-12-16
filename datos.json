@@ -829,15 +829,7 @@
               "actividades": [
                 {
                   "nombre": "INFORME TEMA 1",
-                  "archivo": "Informe_01_Tema_01.docx"
-                },
-                {
-                  "nombre": "INFORME TEMA 2",
-                  "archivo": "Informe_02_Tema_02.docx"
-                },
-                {
-                  "nombre": "INFORME TEMA 3",
-                  "archivo": "Informe_03_Tema_03.docx"
+                  "archivo": "Informe_01_Tema_01.pdf"
                 }
               ]
             }
