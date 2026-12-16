@@ -764,8 +764,8 @@
         },
         {
           "id": "u4-s2",
-          "titulo": "Semana 14",
-          "descripcion": "Afinamiento y Optimización del \nDesempeño de Consultas (Tuning).",
+          "titulo": "Semana 14-15",
+          "descripcion": "Afinamiento y Optimización del  Desempeño de Consultas (Tuning). y Implementación de Tecnologías de  Recuperación Flashback.",
           "carpetas": [
             {
               "nombre": "ACTIVIDAD 1 : LECCIONES",
@@ -821,19 +821,24 @@
         },
         {
           "id": "u4-s3",
-          "titulo": "Semana 15",
-          "descripcion": "Implementación de Tecnologías de \nRecuperación Flashback.",
+          "titulo": "Semana 16",
+          "descripcion": "Sustentación Final e Integración del  Proyecto de la Asignatura.\n",
           "carpetas": [
             {
               "nombre": "Trabajos",
-              "actividades": []
+              "actividades": [
+                {
+                  "nombre": "INFORME TEMA 1",
+                  "archivo": "Informe_01_Tema_01.docx"
+                }
+              ]
             }
           ]
         },
         {
           "id": "u4-s4",
-          "titulo": "Semana 16",
-          "descripcion": "Sustentación Final e Integración del \nProyecto de la Asignatura.",
+          "titulo": "Semana 17",
+          "descripcion": "Sustentación Final e Integración del  Proyecto de la Asignatura.",
           "carpetas": [
             {
               "nombre": "Trabajos",
