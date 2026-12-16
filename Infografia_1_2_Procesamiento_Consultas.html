@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Infografía LECCIÓN 1.2 - ¿CÓMO PROCESA SQL SERVER UNA CONSULTA?</title><style>
+:root{--bg:#090c11;--panel:#151d27;--panel2:#202a35;--ink:#f0eadf;--muted:#c7c3bb;--red:#a51f2b;--red2:#d0444d;--gold:#c7a66a;--ice:#9ec5d1;--line:#48515c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#344252 0,#111923 44%,#070a0f 100%);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.45}
+.page{max-width:1180px;margin:auto;padding:24px 22px 38px}
+.hero{position:relative;overflow:hidden;padding:30px 32px;border:1px solid #78654b;background:linear-gradient(120deg,#080b10f5,#26313df2);box-shadow:0 16px 42px #0009}
+.hero:before{content:"ᚱ ᚠ ᚢ ᚦ ᚨ ᚲ";position:absolute;right:20px;bottom:6px;color:#c7a66a35;font:22px Georgia;letter-spacing:.45em}
+.kicker{font-size:10px;font-weight:900;letter-spacing:.22em;color:var(--gold)}
+.hero h1{max-width:850px;font-size:clamp(29px,5vw,48px);line-height:1.02;margin:13px 0 10px;font-weight:900}
+.hero p{max-width:850px;color:#d4d2cd;margin:0;font-size:16px}
+.number{position:absolute;right:25px;top:15px;color:#a51f2b38;font-size:100px;font-weight:900}
+.tag{display:inline-block;margin-top:18px;padding:7px 12px;background:#5b151d;border-left:4px solid var(--red2);font-size:10px;font-weight:900;letter-spacing:.14em}
+h2{font-size:14px;letter-spacing:.15em;color:var(--gold);margin:26px 0 11px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:linear-gradient(145deg,#202a35,#121922);border:1px solid #46515d;border-top:3px solid var(--red);padding:16px;min-width:0}
+.card .n{font-size:24px;font-weight:900;color:var(--red2)}
+.card h3{font-size:15px;margin:5px 0 7px;color:#f5eee3}
+.card p{font-size:13px;color:#d1d4d5;margin:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+table{border-collapse:collapse;width:100%;font-size:12px;background:#101720}
+th{background:#641820;text-align:left;color:white}td,th{padding:9px 11px;border:1px solid #59616b;vertical-align:top}td{color:#d7d6d2}tr:nth-child(even) td{background:#1c2631}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;background:#080d13;color:#d9e9ef;border:1px solid #52606b;border-left:4px solid var(--ice);padding:15px;font:12px/1.55 Menlo,Consolas,monospace}
+.callout{margin-top:14px;padding:15px 17px;background:#45151c;border:1px solid #b33b43;border-left:5px solid var(--red2);color:#f5e8df;font-size:14px;font-weight:800}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.flow .step{background:#101720;border:1px solid #47515c;border-bottom:2px solid var(--gold);padding:13px;text-align:center;font-size:12px;font-weight:700;color:#e4dfd5}
+.flow b{display:block;font-size:22px;color:var(--red2);margin-bottom:4px}
+.quiz{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.q{background:#151d27;border:1px solid #46515d;padding:13px}.q strong{display:block;color:var(--gold);font-size:12px}.q p{font-size:12px;color:#d5d5d2;margin:7px 0 0}
+.footer{border-top:1px solid #46515d;padding-top:12px;margin-top:22px;display:flex;justify-content:space-between;gap:10px;color:#aaa49a;font-size:10px}
+@media(max-width:760px){.grid,.split,.quiz{grid-template-columns:1fr}.flow{grid-template-columns:repeat(2,1fr)}.hero{padding:25px 20px}.number{font-size:65px;right:10px}}
+@media print{body{background:#090c11!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.page{padding:0}.card,.hero{break-inside:avoid}}
+</style></head><body><main class="page">
+<header class="hero"><div class="number">02</div><div class="kicker">BASE DE DATOS II · SQL SERVER · ESTÉTICA SAGA NÓRDICA</div><h1>¿CÓMO PROCESA SQL SERVER UNA CONSULTA?</h1><p>SQL Server analiza, valida, elige un plan y ejecuta cada instrucción.</p><div class="tag">DEL CÓDIGO AL RESULTADO · 4 ETAPAS</div></header>
+<h2>Objetivo de aprendizaje</h2><section class="card"><p>Reconocer las etapas de procesamiento y los factores que pueden hacer lenta una consulta.</p></section>
+<h2>El tema explicado visualmente</h2><section class="grid"><article class="card"><div class="n">01</div><h3>ANÁLISIS</h3><p>Comprueba que la instrucción esté bien escrita y que su sintaxis sea válida.</p></article><article class="card"><div class="n">02</div><h3>COMPROBACIÓN</h3><p>Verifica que existan las tablas y columnas solicitadas.</p></article><article class="card"><div class="n">03</div><h3>PLAN DE EJECUCIÓN</h3><p>Elige cómo obtener los datos: por ejemplo, usando un índice o revisando una tabla.</p></article><article class="card"><div class="n">04</div><h3>EJECUCIÓN</h3><p>Realiza las operaciones del plan y devuelve los resultados.</p></article></section><h2>¿QUÉ PUEDE VOLVER LENTA UNA CONSULTA?</h2><table><tr><th>SELECT * innecesario</th><th>Trae columnas que no se necesitan.</th></tr><tr><td>Muchos registros</td><td>Puede revisar demasiadas filas si el filtro no está optimizado.</td></tr><tr><td>Índices inadecuados</td><td>La búsqueda puede requerir revisar toda la tabla.</td></tr><tr><td>JOIN innecesarios</td><td>Relacionar tablas sin necesidad agrega trabajo.</td></tr><tr><td>Gran volumen de datos</td><td>Más registros pueden exigir más procesamiento.</td></tr></table><h2>EJEMPLO: FILTRAR TRÁMITES APROBADOS</h2><pre>-- Crear un índice para búsquedas frecuentes por estado
+CREATE NONCLUSTERED INDEX IX_Tramite_Estado
+ON Tramite.Tramite (IdEstadoTramite);
+
+-- Consultar solo los trámites aprobados
+SELECT IdTramite, FechaInicio, IdEstadoTramite
+FROM Tramite.Tramite
+WHERE IdEstadoTramite = 5;</pre><h2>Compara y comprende</h2><section class="split"><article class="card"><h3>Sin filtro</h3><p>Puede devolver todos los trámites y todas sus columnas.</p></article><article class="card"><h3>Con filtro</h3><p>Devuelve las columnas solicitadas y solo las filas cuyo estado sea 5 (APROBADO).</p></article></section><div class="callout">Un índice puede acelerar búsquedas, pero ocupa espacio y puede hacer más lentas las escrituras. Créalo después de analizar las consultas.</div><h2>Ruta rápida de aprendizaje</h2><section class="flow"><div class="step"><b>01</b>Analiza la consulta</div><div class="step"><b>02</b>Comprueba tablas y columnas</div><div class="step"><b>03</b>Revisa el plan de ejecución</div><div class="step"><b>04</b>Optimiza y vuelve a medir</div></section><h2>Comprueba lo aprendido</h2><section class="quiz"><article class="q"><strong>Pregunta 1</strong><p>¿Qué es un plan de ejecución?</p><p><b>Respuesta:</b> La estrategia que SQL Server usa para obtener los datos.</p></article><article class="q"><strong>Pregunta 2</strong><p>¿Para qué sirve un índice?</p><p><b>Respuesta:</b> Para ayudar a localizar información con mayor facilidad.</p></article><article class="q"><strong>Pregunta 3</strong><p>¿Qué causa lentitud?</p><p><b>Respuesta:</b> Datos innecesarios, búsquedas amplias, índices inadecuados y JOIN sin necesidad.</p></article></section><footer class="footer"><span>Material de la Lección 1.2 · Base de Datos II · Semana 14</span><span>INFOGRAFÍA 02 / 03</span></footer></main></body></html>
