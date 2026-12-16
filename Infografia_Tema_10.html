@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía visual · Infografía 10 — Desarrollo de servicios web y operaciones CRUD</title>
+<style>
+
+:root{--night:#0b0e13;--stone:#171c24;--stone2:#222a35;--paper:#e8e3d8;--muted:#b8b3aa;--red:#a51f2b;--red2:#d13a43;--gold:#c7a66a;--ice:#9ec5d1;--line:#39424e}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#303b49 0,#111720 42%,#080b10 100%);color:var(--paper);font-family:Georgia,"Palatino Linotype",serif;line-height:1.58}
+.wrap{max-width:1180px;margin:auto;padding:30px 22px 54px}
+.hero{position:relative;overflow:hidden;border:1px solid #6b5b47;border-radius:4px;padding:42px 38px;background:linear-gradient(115deg,rgba(8,11,16,.96),rgba(33,39,47,.93)),repeating-linear-gradient(135deg,#ffffff08 0 2px,transparent 2px 8px);box-shadow:0 18px 55px #0009}
+.hero:before,.hero:after{content:"ᚱ ᚠ ᚢ ᚦ ᚨ ᚲ";position:absolute;color:#c7a66a30;letter-spacing:.55em;font-size:18px;pointer-events:none}
+.hero:before{top:12px;left:18px}.hero:after{bottom:12px;right:18px}
+.kicker{font:800 11px/1.4 Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.06;margin:16px 0;color:#f3eee5;max-width:900px;text-shadow:0 3px 12px #000}
+.hero p{max-width:860px;margin:0;color:#d4d0c8;font-size:17px}
+.stamp{position:absolute;right:30px;top:20px;font:900 clamp(64px,10vw,120px)/1 Arial,sans-serif;color:#a51f2b35}
+.pill{display:inline-block;margin-top:24px;padding:7px 13px;border:1px solid #a51f2b;border-left:4px solid var(--red2);color:#f0d8d4;background:#5d121a55;font:700 10px Arial,sans-serif;letter-spacing:.14em}
+.section-title{margin:34px 0 14px;color:var(--gold);font:800 17px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.lesson{position:relative;background:linear-gradient(145deg,#222a34,#141a22);border:1px solid #4b515a;border-top:3px solid var(--red);padding:22px 22px 20px;box-shadow:0 10px 28px #0006;break-inside:avoid}
+.lesson:after{content:"";position:absolute;right:12px;top:12px;width:28px;height:28px;border-top:1px solid #c7a66a80;border-right:1px solid #c7a66a80}
+.lesson-head{display:flex;gap:13px;align-items:flex-start;margin-bottom:15px}
+.num{flex:none;width:42px;height:42px;display:grid;place-items:center;background:linear-gradient(145deg,#b42b35,#64131c);border:1px solid #e05b60;color:white;font:bold 14px Arial,sans-serif;clip-path:polygon(12% 0,88% 0,100% 50%,88% 100%,12% 100%,0 50%)}
+h2{font-size:19px;line-height:1.25;margin:2px 28px 0 0;color:#f4eee3}
+.label{font:800 10px Arial,sans-serif;letter-spacing:.17em;color:var(--gold);margin-top:15px}
+.lesson p{font:14px/1.55 Arial,sans-serif;color:#d0d3d5;margin:5px 0 0}
+.result{padding:11px 13px;border-left:3px solid var(--ice);background:#0b121b;border-radius:0 3px 3px 0}
+.flow{margin-top:24px;background:linear-gradient(135deg,#1d2630,#11171f);border:1px solid #6b5b47;padding:23px}
+.flow .label{color:var(--red2)}
+.flow h2{font-size:22px;margin:5px 0;color:var(--paper)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:15px}
+.step{background:#0d131b;border:1px solid #414a55;border-bottom:2px solid var(--gold);padding:14px 10px;text-align:center;color:#d8d6d1;font:700 12px Arial,sans-serif}
+.step b{display:block;font:900 23px Arial,sans-serif;color:var(--red2);margin-bottom:6px}
+.footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#99958e;font:11px Arial,sans-serif;margin-top:22px;border-top:1px solid #3d4249;padding-top:13px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.hero{padding:34px 23px}.stamp{right:14px;top:22px}}
+@media print{body{background:#0b0e13!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{padding:0;max-width:none}.hero,.lesson,.flow{box-shadow:none}.lesson{break-inside:avoid}}
+
+</style></head>
+<body><main class="wrap">
+<header class="hero"><div class="stamp">10</div><div class="kicker">Base de Datos II · MongoDB</div>
+<h1>Tema 10. Desarrollo de servicios web y operaciones CRUD</h1><p>Construir servicios web que permitan administrar los documentos almacenados en MongoDB.</p>
+<span class="pill">INFOGRAFÍA DE ESTUDIO · 4 LECCIONES</span></header>
+<h2 class="section-title">El tema en cuatro lecciones</h2>
+<section class="flow" style="margin-top:0">
+  <div class="label">MISIÓN DE APRENDIZAJE</div>
+  <h2>Domina el conocimiento paso a paso</h2>
+  <p style="font:14px/1.6 Arial,sans-serif;color:#cbd0d4;margin:8px 0 0">Lee cada lección, identifica la idea clave, observa cómo se aplica y relaciona el concepto con el proyecto práctico. Avanza en orden: cada aprendizaje prepara el siguiente.</p>
+</section>
+<section class="grid">
+        <article class="lesson">
+          <div class="lesson-head"><span class="num">01</span><h2>Lección 10.1. ¿Qué es una API REST?</h2></div>
+          <div class="label">OBJETIVO</div><p>Comprender qué es una API REST y cómo se estructuran sus rutas (endpoints).</p>
+          <div class="label">IDEA CLAVE</div><p>Una API es un conjunto de rutas por las que otros programas piden datos. REST es un estilo de diseño donde cada recurso (estudiantes, trámites) tiene una URL y se manipula con métodos HTTP. Las respuestas suelen ser JSON y llevan un código de estado (200 OK, 201 creado, 404 no encontrado, 500 error).</p>
+          <div class="label">¿POR QUÉ IMPORTA?</div><p>La API es el contrato entre el backend y cualquier cliente (web, móvil). Una API clara reduce errores y facilita las pruebas.</p>
+          <div class="label">APLICACIÓN</div><p>Recursos de GradosTitulos como endpoints.</p>
+          <p class="result"><b>Lectura del resultado:</b> La respuesta es JSON con código 200. Cada recurso se identifica por su URL y la acción por el método HTTP. (Captura simulada del cliente.)</p>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head"><span class="num">02</span><h2>Lección 10.2. Métodos HTTP: GET, POST, PUT, PATCH y DELETE</h2></div>
+          <div class="label">OBJETIVO</div><p>Asociar cada método HTTP con su operación CRUD.</p>
+          <div class="label">IDEA CLAVE</div><p>GET lee datos (Read); POST crea (Create); PUT reemplaza un recurso completo; PATCH modifica parcialmente (Update); DELETE elimina (Delete). GET no debe modificar datos; PUT y DELETE son idempotentes (repetirlos da el mismo resultado).</p>
+          <div class="label">¿POR QUÉ IMPORTA?</div><p>Elegir el método correcto hace la API predecible y segura.</p>
+          <div class="label">APLICACIÓN</div><p>Correspondencia entre métodos HTTP y operaciones de MongoDB en GradosTitulos.</p>
+          <p class="result"><b>Lectura del resultado:</b> Cada petición HTTP se traduce a una operación CRUD. PATCH usa $set para cambiar solo algunos campos; PUT reemplazaría el documento completo.</p>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head"><span class="num">03</span><h2>Lección 10.3. Desarrollo de servicios CRUD con Express.js</h2></div>
+          <div class="label">OBJETIVO</div><p>Implementar rutas CRUD con Express y Mongoose.</p>
+          <div class="label">IDEA CLAVE</div><p>Con Express se define cada ruta: app.get(ruta, (req, res) =&gt; {...}). req.params trae los parámetros de la URL, req.query los filtros (?estado=...) y req.body el JSON enviado. Con Mongoose se usan los métodos del modelo: find, findById, create, findByIdAndUpdate, findByIdAndDelete.</p>
+          <div class="label">¿POR QUÉ IMPORTA?</div><p>Es el núcleo del backend: expone las operaciones de la base de forma controlada.</p>
+          <div class="label">APLICACIÓN</div><p>Rutas de trámites en GradosTitulos.</p>
+          <p class="result"><b>Lectura del resultado:</b> La primera petición devuelve los trámites filtrados; la segunda, con un id inexistente, responde 404 con un mensaje claro. (Capturas simuladas con datos reales de la base de prueba.)</p>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head"><span class="num">04</span><h2>Lección 10.4. Pruebas de servicios web con Postman</h2></div>
+          <div class="label">OBJETIVO</div><p>Probar los endpoints con Postman, enviando métodos, cuerpos y verificando respuestas.</p>
+          <div class="label">IDEA CLAVE</div><p>Postman es una herramienta para enviar peticiones HTTP sin necesidad de una pantalla. Se elige el método, se escribe la URL, en POST/PATCH se agrega un Body tipo raw JSON y se envía. Se revisa el código de estado, el tiempo y el cuerpo de la respuesta.</p>
+          <div class="label">¿POR QUÉ IMPORTA?</div><p>Permite validar que la API funciona antes de construir el frontend y deja evidencia para el plan de pruebas.</p>
+          <div class="label">APLICACIÓN</div><p>Prueba POST de un nuevo trámite en GradosTitulos y prueba de un dato inválido.</p>
+          <p class="result"><b>Lectura del resultado:</b> Con datos correctos el servidor responde 201 con el documento creado; con el campo tipo ausente, 400 con la lista de errores. (Capturas simuladas del formato de Postman.)</p>
+        </article></section>
+<section class="flow"><div class="label">RUTA DE APRENDIZAJE</div><h2>De la comprensión a la aplicación</h2>
+<div class="steps"><div class="step"><b>01</b>Comprender el concepto</div><div class="step"><b>02</b>Reconocer su importancia</div><div class="step"><b>03</b>Revisar el ejemplo</div><div class="step"><b>04</b>Aplicarlo al proyecto</div></div></section>
+<div class="footer"><span>Material basado en el documento “Informe de actividades — Semana 16”.</span><span>Guía visual · Infografía 10 / 12</span></div>
+</main></body></html>
