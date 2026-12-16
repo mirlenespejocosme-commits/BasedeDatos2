@@ -825,11 +825,15 @@
           "descripcion": "Sustentación Final e Integración del  Proyecto de la Asignatura.\n",
           "carpetas": [
             {
-              "nombre": "Trabajos",
+              "nombre": "ACTIVIDAD 1: INFORMES",
               "actividades": [
                 {
                   "nombre": "INFORME TEMA 1",
                   "archivo": "Informe_01_Tema_01.docx"
+                },
+                {
+                  "nombre": "INFORME TEMA 2",
+                  "archivo": "Informe_02_Tema_02.docx"
                 }
               ]
             }
