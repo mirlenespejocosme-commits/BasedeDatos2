@@ -123,7 +123,7 @@
               "actividades": [
                 {
                   "nombre": "Introducción a los SGBD",
-                  "archivo": "introducción_a_los_SGBD.jpg"
+                  "archivo": "introducción_a_los_SGBD.jpg"
                 },
                 {
                   "nombre": "Tipos de SGBD",
@@ -143,7 +143,7 @@
                 },
                 {
                   "nombre": "SISTEMAS DE GESTIÓN DE BASES DE DATOS",
-                  "archivo": "SISTEMAS_DE_GESTIÓN_DE_BASES_DE_DATOS.jpg"
+                  "archivo": "SISTEMAS_DE_GESTIÓN_DE_BASES_DE_DATOS.jpg"
                 },
                 {
                   "nombre": "Referencias",
@@ -375,15 +375,15 @@
                 },
                 {
                   "nombre": "Diagnóstico_de_la_instancia_con_DMVs",
-                  "archivo": "Diagnóstico_de_la_instancia_con_DMVs.jpg"
+                  "archivo": "Diagnóstico_de_la_instancia_con_DMVs.jpg"
                 },
                 {
                   "nombre": "Cómo_usa_la_memoria_SQL Server",
-                  "archivo": "Cómo_usa_la_memoria_SQL_Server.jpg"
+                  "archivo": "Cómo_usa_la_memoria_SQL_Server.jpg"
                 },
                 {
                   "nombre": "¿Cuánta RAM le doy a SQL Server?",
-                  "archivo": "¿Cuánta_RAM_le_doy_a_SQL_Server?.png"
+                  "archivo": "¿Cuánta_RAM_le_doy_a_SQL_Server?.png"
                 },
                 {
                   "nombre": "Configurar la memoria en 3 pasos",
@@ -407,7 +407,7 @@
                 },
                 {
                   "nombre": "4 guías prácticas de laboratorio",
-                  "archivo": "4_guías_prácticas_de_laboratorio.png"
+                  "archivo": "4_guías_prácticas_de_laboratorio.png"
                 }
               ]
             }
@@ -444,7 +444,7 @@
                 },
                 {
                   "nombre": "Asignación Estrategica de Tablas",
-                  "archivo": "Asignación_estratégica_de_Tablas.png"
+                  "archivo": "Asignación_estratégica_de_Tablas.png"
                 }
               ]
             }
@@ -469,31 +469,31 @@
               "actividades": [
                 {
                   "nombre": "Esquemas lógicos e indexación",
-                  "archivo": "Esquemas_lógicos_e_indexación.png"
+                  "archivo": "Esquemas_lógicos_e_indexación.png"
                 },
                 {
                   "nombre": "Organización de esquemas lógicos",
-                  "archivo": "Organización_de_esquemas_lógicos.png"
+                  "archivo": "Organización_de_esquemas_lógicos.png"
                 },
                 {
                   "nombre": "Implementación de esquemas lógicos en SQL Server",
-                  "archivo": "Implementación_de_esquemas_lógicos_en_SQL_Server.png"
+                  "archivo": "Implementación_de_esquemas_lógicos_en_SQL_Server.png"
                 },
                 {
                   "nombre": "Fundamentos de la indexación de bases de datos",
-                  "archivo": "Fundamentos_de_la_indexación_de_bases_de_datos.png"
+                  "archivo": "Fundamentos_de_la_indexación_de_bases_de_datos.png"
                 },
                 {
                   "nombre": "Índices SQL Clustered y Nonclustered",
-                  "archivo": "Índices_SQL__Clustered_y_Nonclustered.png"
+                  "archivo": "Índices_SQL__Clustered_y_Nonclustered.png"
                 },
                 {
                   "nombre": "Diseño avanzado de índices según los patrones de consulta",
-                  "archivo": "Diseño_avanzado_de_índices_según_los_patrones_de_consulta.png"
+                  "archivo": "Diseño_avanzado_de_índices_según_los_patrones_de_consulta.png"
                 },
                 {
                   "nombre": "Conclusiones ",
-                  "archivo": "Conclusiones__Sabiduría_entre_montañas.png"
+                  "archivo": "Conclusiones__Sabiduría_entre_montañas.png"
                 }
               ]
             }
@@ -837,7 +837,12 @@
           "carpetas": [
             {
               "nombre": "Trabajos",
-              "actividades": []
+              "actividades": [
+                {
+                  "nombre": "Proyecto integrador: Inventario con MongoDB (código en GitHub)",
+                  "archivo": "https://github.com/mirlenespejocosme-commits/BasedeDatos2/tree/main/Base_de_datos_final/inventario%202"
+                }
+              ]
             }
           ]
         }
