@@ -833,6 +833,15 @@
                   "archivo": "Infografia_1_3_Rendimiento_y_medicion.html"
                 }
               ]
+            },
+            {
+              "nombre": "ACTIVIDAD 2.1: INFOGRAFIAS",
+              "actividades": [
+                {
+                  "nombre": "INFOGRAFIA ACT.1",
+                  "archivo": "Infografia_Modulo_01_SQL_Server.html"
+                }
+              ]
             }
           ]
         },
