@@ -827,6 +827,10 @@
                 {
                   "nombre": "INFOGRAFIA 2",
                   "archivo": "Infografia_1_2_Procesamiento_Consultas.html"
+                },
+                {
+                  "nombre": "INFOGRAFIA 3",
+                  "archivo": "Infografia_1_3_Rendimiento_y_medicion.html"
                 }
               ]
             }
