@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía visual · Infografía 11 — Validación de datos y seguridad en MongoDB</title>
+<style>
+
+:root{--night:#0b0e13;--stone:#171c24;--stone2:#222a35;--paper:#e8e3d8;--muted:#b8b3aa;--red:#a51f2b;--red2:#d13a43;--gold:#c7a66a;--ice:#9ec5d1;--line:#39424e}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#303b49 0,#111720 42%,#080b10 100%);color:var(--paper);font-family:Georgia,"Palatino Linotype",serif;line-height:1.58}
+.wrap{max-width:1180px;margin:auto;padding:30px 22px 54px}
+.hero{position:relative;overflow:hidden;border:1px solid #6b5b47;border-radius:4px;padding:42px 38px;background:linear-gradient(115deg,rgba(8,11,16,.96),rgba(33,39,47,.93)),repeating-linear-gradient(135deg,#ffffff08 0 2px,transparent 2px 8px);box-shadow:0 18px 55px #0009}
+.hero:before,.hero:after{content:"ᚱ ᚠ ᚢ ᚦ ᚨ ᚲ";position:absolute;color:#c7a66a30;letter-spacing:.55em;font-size:18px;pointer-events:none}
+.hero:before{top:12px;left:18px}.hero:after{bottom:12px;right:18px}
+.kicker{font:800 11px/1.4 Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.06;margin:16px 0;color:#f3eee5;max-width:900px;text-shadow:0 3px 12px #000}
+.hero p{max-width:860px;margin:0;color:#d4d0c8;font-size:17px}
+.stamp{position:absolute;right:30px;top:20px;font:900 clamp(64px,10vw,120px)/1 Arial,sans-serif;color:#a51f2b35}
+.pill{display:inline-block;margin-top:24px;padding:7px 13px;border:1px solid #a51f2b;border-left:4px solid var(--red2);color:#f0d8d4;background:#5d121a55;font:700 10px Arial,sans-serif;letter-spacing:.14em}
+.section-title{margin:34px 0 14px;color:var(--gold);font:800 17px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.lesson{position:relative;background:linear-gradient(145deg,#222a34,#141a22);border:1px solid #4b515a;border-top:3px solid var(--red);padding:22px 22px 20px;box-shadow:0 10px 28px #0006;break-inside:avoid}
+.lesson:after{content:"";position:absolute;right:12px;top:12px;width:28px;height:28px;border-top:1px solid #c7a66a80;border-right:1px solid #c7a66a80}
+.lesson-head{display:flex;gap:13px;align-items:flex-start;margin-bottom:15px}
+.num{flex:none;width:42px;height:42px;display:grid;place-items:center;background:linear-gradient(145deg,#b42b35,#64131c);border:1px solid #e05b60;color:white;font:bold 14px Arial,sans-serif;clip-path:polygon(12% 0,88% 0,100% 50%,88% 100%,12% 100%,0 50%)}
+h2{font-size:19px;line-height:1.25;margin:2px 28px 0 0;color:#f4eee3}
+.label{font:800 10px Arial,sans-serif;letter-spacing:.17em;color:var(--gold);margin-top:15px}
+.lesson p{font:14px/1.55 Arial,sans-serif;color:#d0d3d5;margin:5px 0 0}
+.result{padding:11px 13px;border-left:3px solid var(--ice);background:#0b121b;border-radius:0 3px 3px 0}
+.flow{margin-top:24px;background:linear-gradient(135deg,#1d2630,#11171f);border:1px solid #6b5b47;padding:23px}
+.flow .label{color:var(--red2)}
+.flow h2{font-size:22px;margin:5px 0;color:var(--paper)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:15px}
+.step{background:#0d131b;border:1px solid #414a55;border-bottom:2px solid var(--gold);padding:14px 10px;text-align:center;color:#d8d6d1;font:700 12px Arial,sans-serif}
+.step b{display:block;font:900 23px Arial,sans-serif;color:var(--red2);margin-bottom:6px}
+.footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#99958e;font:11px Arial,sans-serif;margin-top:22px;border-top:1px solid #3d4249;padding-top:13px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.hero{padding:34px 23px}.stamp{right:14px;top:22px}}
+@media print{body{background:#0b0e13!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{padding:0;max-width:none}.hero,.lesson,.flow{box-shadow:none}.lesson{break-inside:avoid}}
+
+</style></head>
+<body><main class="wrap">
+<header class="hero"><div class="stamp">11</div><div class="kicker">Base de Datos II · MongoDB</div>
+<h1>Tema 11. Validación de datos y seguridad en MongoDB</h1><p>Implementar mecanismos que permitan garantizar la calidad de la información y controlar el acceso a la base de datos.</p>
+<span class="pill">INFOGRAFÍA DE ESTUDIO · 4 LECCIONES</span></header>
+<h2 class="section-title">El tema en cuatro lecciones</h2>
+<section class="flow" style="margin-top:0">
+  <div class="label">MISIÓN DE APRENDIZAJE</div>
+  <h2>Domina el conocimiento paso a paso</h2>
+  <p style="font:14px/1.6 Arial,sans-serif;color:#cbd0d4;margin:8px 0 0">Lee cada lección, identifica la idea clave, observa cómo se aplica y relaciona el concepto con el proyecto práctico. Avanza en orden: cada aprendizaje prepara el siguiente.</p>
+</section>
+<section class="grid">
+        <article class="lesson">
+          <div class="lesson-head"><span class="num">01</span><h2>Lección 11.1. ¿Qué es la validación de esquemas?</h2></div>
+          <div class="label">OBJETIVO</div><p>Entender la validación de esquemas y aplicarla en MongoDB con $jsonSchema.</p>
+          <div class="label">IDEA CLAVE</div><p>MongoDB es flexible, pero se puede exigir reglas por colección con un validador $jsonSchema: campos obligatorios (required), tipos (bsonType), rangos y valores permitidos (enum). Si un documento no cumple, se rechaza.</p>
+          <div class="label">¿POR QUÉ IMPORTA?</div><p>Evita datos basura (estados inventados, montos negativos) que luego rompen reportes.</p>
+          <div class="label">APLICACIÓN</div><p>Validador para la colección tramites: estado y tipo obligatorios y dentro de valores permitidos.</p>
+          <p class="result"><b>Lectura del resultado:</b> El estado «INVENTADO» no está en la lista permitida y el documento se rechaza con el error 121 (Document failed validation).</p>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head"><span class="num">02</span><h2>Lección 11.2. Validación de datos con Mongoose</h2></div>
+          <div class="label">OBJETIVO</div><p>Definir esquemas y modelos con validaciones en Mongoose.</p>
+          <div class="label">IDEA CLAVE</div><p>Con Mongoose se define un Schema con tipos y validaciones: required, enum, min, max, minlength, unique, match y funciones propias. El modelo se crea con mongoose.model(). Antes de guardar, Mongoose valida y, si hay errores, lanza una ValidationError que el backend traduce a una respuesta 400.</p>
+          <div class="label">¿POR QUÉ IMPORTA?</div><p>Validar en el backend evita que datos incorrectos lleguen a la base y entrega mensajes comprensibles al usuario.</p>
+          <div class="label">APLICACIÓN</div><p>Esquema del modelo Tramite con validaciones.</p>
+          <p class="result"><b>Lectura del resultado:</b> Mongoose detectó el monto negativo antes de guardar y el backend respondió 400 con el mensaje definido en el esquema. (Captura simulada.)</p>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head"><span class="num">03</span><h2>Lección 11.3. Usuarios, roles y permisos en MongoDB</h2></div>
+          <div class="label">OBJETIVO</div><p>Crear usuarios con roles de MongoDB aplicando el principio de menor privilegio.</p>
+          <div class="label">IDEA CLAVE</div><p>MongoDB controla el acceso con usuarios y roles (autenticación y autorización). Roles integrados: read (solo lectura), readWrite (lectura y escritura), dbAdmin, userAdmin, root. Principio de menor privilegio: cada usuario solo recibe lo que necesita.</p>
+          <div class="label">¿POR QUÉ IMPORTA?</div><p>Un usuario con demasiados permisos convierte cualquier fallo en un desastre. Los roles limitan el daño.</p>
+          <div class="label">APLICACIÓN</div><p>Creación de un usuario de aplicación y de uno de solo lectura para reportes.</p>
+          <p class="result"><b>Lectura del resultado:</b> Se crearon dos usuarios con permisos distintos. La contraseña se solicita con passwordPrompt() para que no quede escrita en el historial.</p>
+        </article>
+
+        <article class="lesson">
+          <div class="lesson-head"><span class="num">04</span><h2>Lección 11.4. Buenas prácticas de seguridad</h2></div>
+          <div class="label">OBJETIVO</div><p>Aplicar medidas de seguridad en MongoDB y en el backend.</p>
+          <div class="label">IDEA CLAVE</div><p>Medidas principales: habilitar autenticación; no exponer el puerto 27017 a internet; guardar credenciales en variables de entorno; cifrar contraseñas de usuarios con hash (bcrypt) y nunca guardarlas en texto plano; validar y sanear toda entrada (evitar inyección NoSQL como { &quot;$ne&quot;: &quot;&quot; } en un login); usar HTTPS; proteger rutas con autenticación (token JWT) y roles (ADMIN, RESPONSABLE,…</p>
+          <div class="label">¿POR QUÉ IMPORTA?</div><p>Una base sin protección puede ser leída, modificada o secuestrada. La seguridad es parte del diseño, no un extra.</p>
+          <div class="label">APLICACIÓN</div><p>Se almacena la contraseña con hash y se protege una ruta con control de rol.</p>
+          <p class="result"><b>Lectura del resultado:</b> La clave se guarda como hash (no se puede leer) y la ruta de eliminación responde 403 a quien no es ADMIN. (Capturas simuladas.)</p>
+        </article></section>
+<section class="flow"><div class="label">RUTA DE APRENDIZAJE</div><h2>De la comprensión a la aplicación</h2>
+<div class="steps"><div class="step"><b>01</b>Comprender el concepto</div><div class="step"><b>02</b>Reconocer su importancia</div><div class="step"><b>03</b>Revisar el ejemplo</div><div class="step"><b>04</b>Aplicarlo al proyecto</div></div></section>
+<div class="footer"><span>Material basado en el documento “Informe de actividades — Semana 16”.</span><span>Guía visual · Infografía 11 / 12</span></div>
+</main></body></html>
