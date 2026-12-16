@@ -15,4 +15,5 @@ Reemplaza hojas de cálculo para saber qué equipos hay, dónde están, quién l
 2. `npm install`
 3. `npm run seed` (borra la base `inventarioEquipos` y carga datos demo)
 4. `npm start`
-5. `POST /api/login` con `admin@demo.pe` / `Demo12345`
+5. Abrir http://localhost:3000 e iniciar sesión con `admin@demo.pe` / `Demo12345` (también `inventario@demo.pe` y `tecnico@demo.pe`)
+6. Para Postman: `POST /api/login` con el mismo usuario

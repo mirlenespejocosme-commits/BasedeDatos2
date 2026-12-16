@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventario de equipos</title>
+<style>
+:root{--ink:#14212b;--mist:#eef2f4;--line:#cfd8dd;--brand:#0b3b66;--go:#c77d0a;--ok:#1f7a4d;--lent:#b7791f;--fix:#5a4fcf;--off:#6b7780}
+*{box-sizing:border-box}
+body{margin:0;background:var(--mist);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+h1,h2{font-family:"Iowan Old Style",Georgia,serif;font-weight:600;margin:0}
+header{background:var(--brand);color:#fff;padding:14px 5vw;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:1.4rem}
+main{padding:24px 5vw;max-width:1100px}
+nav{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:20px}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 0;font:inherit;cursor:pointer;color:var(--ink)}
+nav button[aria-selected=true]{border-color:var(--go);font-weight:600}
+button,select,input{font:inherit}
+button.act{background:var(--brand);color:#fff;border:0;border-radius:4px;padding:5px 12px;cursor:pointer;margin-right:6px}
+button.act:hover{background:var(--go)}
+button.ghost{background:none;border:1px solid var(--brand);color:var(--brand);border-radius:4px;padding:4px 10px;cursor:pointer}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+.bar{display:flex;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:#fff}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;background:#e3eaee}
+.st{padding:2px 10px;border-radius:12px;color:#fff;font-size:.85rem}
+.disponible{background:var(--ok)}.prestado{background:var(--lent)}.en_mantenimiento{background:var(--fix)}.de_baja{background:var(--off)}
+.pendiente{background:var(--lent)}.finalizado{background:var(--ok)}
+#msg{min-height:1.6em;margin:0 0 12px;font-weight:600}
+#msg.err{color:#b42318}#msg.ok{color:var(--ok)}
+dialog{border:0;border-radius:8px;padding:22px;max-width:460px;width:92vw}
+dialog::backdrop{background:rgba(20,33,43,.5)}
+label{display:block;margin:10px 0 2px}
+dialog input,dialog select{width:100%;padding:7px;border:1px solid var(--line);border-radius:4px}
+.login{max-width:380px;margin:12vh auto;background:#fff;padding:28px;border-radius:8px}
+.login input{width:100%;padding:8px;border:1px solid var(--line);border-radius:4px}
+.top{display:flex;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap}.top span.sp{flex:1}.rol{font-size:.9rem;opacity:.9}
+.hist h3{margin:14px 0 4px}.hist ul{margin:0;padding-left:18px}
+</style>
+</head>
+<body>
+<section id="vLogin" class="login">
+  <h2>Iniciar sesión</h2>
+  <form id="fLogin">
+    <label for="em">Correo</label><input id="em" type="email" value="admin@demo.pe" required>
+    <label for="pw">Contraseña</label><input id="pw" type="password" value="Demo12345" required>
+    <p id="mLogin" class="err" role="alert"></p>
+    <button class="act" type="submit">Entrar</button>
+  </form>
+  <p>Usuarios de demostración: admin, inventario y tecnico (@demo.pe).</p>
+</section>
+<div id="vApp" hidden>
+<header><h1>Inventario de equipos tecnológicos</h1><span><span class="rol" id="quien"></span> <button class="ghost" id="salir" style="color:#fff;border-color:#fff">Cerrar sesión</button></span></header>
+<main><nav role="tablist" id="nav"></nav><p id="msg" role="status"></p><section id="vista"></section></main>
+</div>
+<dialog id="dForm"><form id="gForm"></form></dialog>
+<dialog id="dHist"><div id="hist" class="hist"></div><p><button class="ghost" data-cerrar>Cerrar</button></p></dialog>
+<script>
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dia = v => v ? String(v).slice(0, 10) : '';
+let token = sessionStorage.getItem('token'), rol = sessionStorage.getItem('rol'), nombre = sessionStorage.getItem('nombre'), tab = 'equipos';
+const puede = (...r) => rol === 'admin' || r.includes(rol);
+const ROLES = { admin: 'Administrador', inventario: 'Responsable de inventario', tecnico: 'Técnico de mantenimiento' };
+const ESTADOS = ['disponible', 'prestado', 'en_mantenimiento', 'de_baja'];
+const opt = (a, sel) => a.map(o => `<option${o === sel ? ' selected' : ''}>${esc(o)}</option>`).join('');
+const fila = (n, html) => html || `<tr><td colspan="${n}">Sin registros.</td></tr>`;
+const tabla = (cab, filas) => `<div class="wrap"><table><thead><tr>${cab.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${fila(cab.length, filas)}</tbody></table></div>`;
+const btn = (a, id, t, c = 'ghost') => `<button class="${c}" data-a="${a}" data-id="${esc(id)}">${t}</button>`;
+const badge = e => `<span class="st ${esc(e)}">${esc(String(e).replace('_', ' '))}</span>`;
+
+async function api(ruta, op = {}) {
+  const r = await fetch('/api/' + ruta, { method: op.method || 'GET', body: op.body ? JSON.stringify(op.body) : undefined,
+    headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) } });
+  if (r.status === 204) return null;
+  const d = await r.json();
+  if (!r.ok) throw new Error(d.error || 'Error');
+  return d;
+}
+function aviso(t, tipo) { const m = $('#msg'); m.textContent = t; m.className = tipo || ''; }
+async function seguro(f) { try { await f(); } catch (e) { aviso(e.message, 'err'); } }
+
+function pedir(titulo, campos, ok) {
+  $('#gForm').innerHTML = `<h2>${esc(titulo)}</h2>` + campos.map(c => `<label for="g_${c.k}">${esc(c.l)}</label>` + (c.opts
+    ? `<select id="g_${c.k}">${c.opts.map(o => `<option value="${esc(o.v ?? o)}"${(o.v ?? o) == c.val ? ' selected' : ''}>${esc(o.t ?? o)}</option>`).join('')}</select>`
+    : `<input id="g_${c.k}" type="${c.type || 'text'}" value="${esc(c.val ?? '')}"${c.req === false ? '' : ' required'}${c.type === 'number' ? ' min="0" step="any"' : ''}>`)).join('')
+    + '<p><button class="act" type="submit">Guardar</button><button class="ghost" type="button" data-cerrar>Cancelar</button></p>';
+  $('#gForm').onsubmit = e => { e.preventDefault(); const v = {}; campos.forEach(c => v[c.k] = $('#g_' + c.k).value);
+    seguro(async () => { await ok(v); $('#dForm').close(); aviso('Listo.', 'ok'); ir(tab); }); };
+  $('#dForm').showModal();
+}
+
+const TABS = [['equipos', 'Equipos'], ['prestamos', 'Préstamos'], ['incidencias', 'Incidencias'], ['mant', 'Mantenimiento'],
+  ['catalogos', 'Catálogos', ['inventario']], ['usuarios', 'Usuarios', []], ['reportes', 'Reportes']];
+function mostrar() {
+  $('#vLogin').hidden = !!token; $('#vApp').hidden = !token;
+  if (!token) return;
+  $('#quien').textContent = `${nombre} · ${ROLES[rol] || rol}`;
+  $('#nav').innerHTML = TABS.filter(t => !t[2] || puede(...t[2])).map(t => `<button role="tab" data-tab="${t[0]}" aria-selected="${t[0] === tab}">${t[1]}</button>`).join('');
+  ir(tab);
+}
+function ir(t) {
+  tab = t; aviso('');
+  document.querySelectorAll('#nav button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t));
+  seguro(() => VISTAS[t]());
+}
+$('#fLogin').addEventListener('submit', async e => {
+  e.preventDefault();
+  try { const d = await api('login', { method: 'POST', body: { email: $('#em').value, password: $('#pw').value } });
+    token = d.token; rol = d.rol; nombre = d.nombre; tab = 'equipos';
+    sessionStorage.setItem('token', token); sessionStorage.setItem('rol', rol); sessionStorage.setItem('nombre', nombre); mostrar(); }
+  catch (er) { $('#mLogin').textContent = er.message; }
+});
+$('#salir').onclick = () => { sessionStorage.clear(); token = rol = nombre = null; mostrar(); };
+
+let eqs = [], cats = [], ambs = [];
+const VISTAS = {
+  async equipos() {
+    const est = $('#fEstado')?.value || '';
+    [eqs, cats, ambs] = await Promise.all([api('equipos' + (est ? '?estado=' + est : '')), api('categorias'), api('ambientes')]);
+    const fs = eqs.map(q => `<tr><td>${esc(q.codigoPatrimonial)}</td><td>${esc(q.nombre)}</td><td>${esc(q.marca)}</td><td>${esc(q.categoria?.nombre)}</td><td>${esc(q.ambiente?.nombre)}</td><td>${badge(q.estado)}</td><td>
+      ${puede('inventario') && q.estado === 'disponible' ? btn('prestar', q._id, 'Prestar', 'act') : ''}
+      ${puede('tecnico') && q.estado === 'disponible' ? btn('mantener', q._id, 'Mantenimiento', 'act') : ''}
+      ${puede('inventario', 'tecnico') ? btn('incidencia', q._id, 'Incidencia') : ''}
+      ${puede('inventario') ? btn('editar', q._id, 'Editar') + btn('borrar', q._id, 'Eliminar') : ''}${btn('hist', q._id, 'Historial')}</td></tr>`).join('');
+    $('#vista').innerHTML = `<div class="top"><label for="fEstado">Estado</label><select id="fEstado" onchange="ir('equipos')"><option value="">Todos</option>${opt(ESTADOS, est)}</select>
+      <span class="sp"></span>${puede('inventario') ? '<button class="act" data-a="nuevoEquipo">Nuevo equipo</button>' : ''}</div>`
+      + tabla(['Código', 'Nombre', 'Marca', 'Categoría', 'Ambiente', 'Estado', 'Acciones'], fs);
+  },
+  async prestamos() {
+    const f = $('#fPrest')?.value || 'pendiente';
+    const l = await api('prestamos?estado=' + f);
+    const fs = l.map(p => `<tr><td>${esc(p.equipo?.codigoPatrimonial)} ${esc(p.equipo?.nombre)}</td><td>${esc(p.solicitante.nombre)} (${esc(p.solicitante.tipo)})</td>
+      <td>${dia(p.fechaPrevista)}</td><td>${badge(p.estado)}</td><td>${p.estado === 'pendiente' && puede('inventario') ? btn('devolver', p._id, 'Devolver', 'act') : esc(p.devolucion?.observaciones)}</td></tr>`).join('');
+    $('#vista').innerHTML = `<div class="top"><label for="fPrest">Ver</label><select id="fPrest" onchange="ir('prestamos')">
+      ${[['pendiente', 'Pendientes'], ['vencidos', 'Vencidos'], ['finalizado', 'Finalizados']].map(o => `<option value="${o[0]}"${o[0] === f ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></div>`
+      + tabla(['Equipo', 'Solicitante', 'Devolver antes del', 'Estado', 'Acción / observaciones'], fs);
+  },
+  async incidencias() {
+    const l = await api('incidencias');
+    $('#vista').innerHTML = `<div class="top"><span class="sp"></span>${puede('inventario', 'tecnico') ? '<button class="act" data-a="incidencia" data-id="">Nueva incidencia</button>' : ''}</div>`
+      + tabla(['Fecha', 'Equipo', 'Tipo', 'Gravedad', 'Descripción'], l.map(i => `<tr><td>${dia(i.fecha)}</td><td>${esc(i.equipo?.codigoPatrimonial)} ${esc(i.equipo?.nombre)}</td><td>${esc(i.tipo)}</td><td>${esc(i.gravedad)}</td><td>${esc(i.descripcion)}</td></tr>`).join(''));
+  },
+  async mant() {
+    const l = await api('mantenimientos');
+    $('#vista').innerHTML = '<p>Para registrar uno nuevo, usa el botón Mantenimiento en la lista de equipos disponibles.</p>'
+      + tabla(['Fecha', 'Equipo', 'Tipo', 'Técnico', 'Costo', 'Estado', 'Acción'], l.map(m => `<tr><td>${dia(m.fecha)}</td><td>${esc(m.equipo?.codigoPatrimonial)} ${esc(m.equipo?.nombre)}</td><td>${esc(m.tipo)}</td>
+      <td>${esc(m.intervencion?.tecnico)}</td><td>${esc(m.intervencion?.costo)}</td><td>${badge(m.estado)}</td>
+      <td>${m.estado === 'en_proceso' && puede('tecnico') ? btn('finalizar', m._id, 'Finalizar', 'act') : ''}</td></tr>`).join(''));
+  },
+  async catalogos() {
+    [cats, ambs] = await Promise.all([api('categorias'), api('ambientes')]);
+    $('#vista').innerHTML = `<div class="top"><h2>Categorías</h2><span class="sp"></span><button class="act" data-a="nuevaCat">Nueva categoría</button></div>`
+      + tabla(['Nombre', ''], cats.map(c => `<tr><td>${esc(c.nombre)}</td><td>${btn('borrarCat', c._id, 'Eliminar')}</td></tr>`).join(''))
+      + `<div class="top" style="margin-top:28px"><h2>Ambientes</h2><span class="sp"></span><button class="act" data-a="nuevoAmb">Nuevo ambiente</button></div>`
+      + tabla(['Nombre', 'Tipo', 'Responsable', ''], ambs.map(a => `<tr><td>${esc(a.nombre)}</td><td>${esc(a.tipo)}</td><td>${esc(a.responsable)}</td><td>${btn('borrarAmb', a._id, 'Eliminar')}</td></tr>`).join(''));
+  },
+  async usuarios() {
+    const l = await api('usuarios');
+    $('#vista').innerHTML = '<div class="top"><span class="sp"></span><button class="act" data-a="nuevoUsr">Nuevo usuario</button></div>'
+      + tabla(['Nombre', 'Correo', 'Rol', ''], l.map(u => `<tr><td>${esc(u.nombre)}</td><td>${esc(u.email)}</td><td>${esc(ROLES[u.rol])}</td><td>${btn('rol', u._id, 'Cambiar rol')}</td></tr>`).join(''));
+  },
+  async reportes() {
+    const r = $('#fRep')?.value || 'por-estado';
+    const nombres = [['por-estado', 'Equipos por estado'], ['por-categoria', 'Equipos por categoría'], ['por-ambiente', 'Equipos por ambiente'], ['por-categoria-ambiente', 'Categoría y ambiente'],
+      ['prestamos-pendientes', 'Préstamos pendientes'], ['incidencias-por-equipo', 'Equipos con más incidencias'], ['costos-por-mes', 'Costos de mantenimiento por mes'], ['mantenimientos-por-tipo', 'Mantenimientos por tipo']];
+    const filas = await api('reportes/' + r);
+    const cols = [...new Set(filas.flatMap(f => Object.keys(f)))].filter(k => !['detalle', 'cat', 'amb'].includes(k));
+    const val = (f, k) => k === '_id' ? (f.detalle?.[0]?.nombre ?? (typeof f._id === 'string' ? f._id : '')) : (k.startsWith('fecha') ? dia(f[k]) : f[k]);
+    $('#vista').innerHTML = `<div class="top"><label for="fRep">Reporte</label><select id="fRep" onchange="ir('reportes')">${nombres.map(o => `<option value="${o[0]}"${o[0] === r ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></div>`
+      + tabla(cols.map(k => esc(k === '_id' ? 'Elemento' : k)), filas.map(f => '<tr>' + cols.map(k => `<td>${esc(val(f, k))}</td>`).join('') + '</tr>').join(''));
+  }
+};
+
+const camposEquipo = (q = {}) => [
+  ...(q._id ? [] : [{ k: 'codigoPatrimonial', l: 'Código patrimonial' }, { k: 'numeroSerie', l: 'Número de serie' }]),
+  { k: 'nombre', l: 'Nombre', val: q.nombre }, { k: 'marca', l: 'Marca', val: q.marca }, { k: 'modelo', l: 'Modelo', val: q.modelo, req: false },
+  { k: 'categoria', l: 'Categoría', val: q.categoria?._id, opts: cats.map(c => ({ v: c._id, t: c.nombre })) },
+  { k: 'ambiente', l: 'Ambiente', val: q.ambiente?._id, opts: ambs.map(a => ({ v: a._id, t: a.nombre })) },
+  ...(q._id && ['disponible', 'de_baja'].includes(q.estado) ? [{ k: 'estado', l: 'Estado', val: q.estado, opts: ['disponible', 'de_baja'] }] : []),
+  ...(q._id ? [] : [{ k: 'fechaAdquisicion', l: 'Fecha de adquisición', type: 'date', req: false }])];
+const sinVacios = v => Object.fromEntries(Object.entries(v).filter(([, x]) => x !== ''));
+
+document.addEventListener('click', e => seguro(async () => {
+  const t = e.target;
+  if (t.matches('[data-cerrar]')) return t.closest('dialog').close();
+  if (t.dataset.tab) return ir(t.dataset.tab);
+  const a = t.dataset.a, id = t.dataset.id, q = eqs.find(x => x._id === id);
+  const eqOpts = () => eqs.map(x => ({ v: x._id, t: `${x.codigoPatrimonial} ${x.nombre}` }));
+  if (a === 'hist') {
+    const h = await api(`equipos/${id}/historial`);
+    const li = (l, f) => l.length ? '<ul>' + l.map(x => `<li>${esc(f(x))}</li>`).join('') + '</ul>' : '<p>Sin registros.</p>';
+    $('#hist').innerHTML = `<h2>${esc(h.equipo.codigoPatrimonial)} ${esc(h.equipo.nombre)}</h2><h3>Préstamos</h3>${li(h.prestamos, p => `${dia(p.fechaPrestamo)}: ${p.solicitante.nombre} (${p.estado})`)}
+      <h3>Mantenimientos</h3>${li(h.mantenimientos, m => `${dia(m.fecha)}: ${m.tipo}, ${m.estado}, costo ${m.intervencion?.costo ?? 0}`)}
+      <h3>Incidencias</h3>${li(h.incidencias, i => `${dia(i.fecha)}: ${i.tipo}, gravedad ${i.gravedad}`)}`;
+    $('#dHist').showModal();
+  }
+  if (a === 'nuevoEquipo') pedir('Nuevo equipo', camposEquipo(), v => api('equipos', { method: 'POST', body: sinVacios(v) }));
+  if (a === 'editar') pedir('Editar equipo', camposEquipo(q), v => api('equipos/' + id, { method: 'PATCH', body: v }));
+  if (a === 'borrar' && confirm('¿Eliminar este equipo? Solo se permite para equipos de prueba o dados de baja.')) { await api('equipos/' + id, { method: 'DELETE' }); aviso('Equipo eliminado.', 'ok'); ir('equipos'); }
+  if (a === 'prestar') pedir('Registrar préstamo', [{ k: 'nombre', l: 'Solicitante' }, { k: 'tipo', l: 'Tipo', opts: ['docente', 'estudiante', 'administrativo'] },
+    { k: 'fecha', l: 'Fecha prevista de devolución', type: 'date' }, { k: 'cond', l: 'Condición al entregar', val: 'Buen estado' }],
+    v => api('prestamos', { method: 'POST', body: { equipo: id, solicitante: { nombre: v.nombre, tipo: v.tipo }, fechaPrevista: v.fecha, condicionEntrega: v.cond } }));
+  if (a === 'devolver') pedir('Registrar devolución', [{ k: 'condicion', l: 'Condición del equipo', val: 'Buen estado' }, { k: 'observaciones', l: 'Observaciones', req: false }],
+    v => api(`prestamos/${id}/devolucion`, { method: 'PATCH', body: v }));
+  if (a === 'incidencia') {
+    if (!eqs.length) eqs = await api('equipos');
+    pedir('Nueva incidencia', [{ k: 'equipo', l: 'Equipo', val: id, opts: eqOpts() }, { k: 'tipo', l: 'Tipo', opts: ['falla', 'daño'] },
+      { k: 'gravedad', l: 'Gravedad', opts: ['baja', 'media', 'alta'] }, { k: 'descripcion', l: 'Descripción' }], v => api('incidencias', { method: 'POST', body: v }));
+  }
+  if (a === 'mantener') pedir('Enviar a mantenimiento', [{ k: 'tipo', l: 'Tipo', opts: ['preventivo', 'correctivo'] }, { k: 'tecnico', l: 'Técnico responsable', val: nombre },
+    { k: 'actividades', l: 'Actividades', req: false }, { k: 'costo', l: 'Costo estimado', type: 'number', val: 0 }],
+    v => api('mantenimientos', { method: 'POST', body: { equipo: id, tipo: v.tipo, intervencion: { tecnico: v.tecnico, actividades: v.actividades, costo: Number(v.costo) } } }));
+  if (a === 'finalizar') pedir('Finalizar mantenimiento', [{ k: 'actividades', l: 'Actividades realizadas', req: false }, { k: 'costo', l: 'Costo final', type: 'number', val: 0 }],
+    v => api(`mantenimientos/${id}/finalizar`, { method: 'PATCH', body: { actividades: v.actividades, costo: Number(v.costo) } }));
+  if (a === 'nuevaCat') pedir('Nueva categoría', [{ k: 'nombre', l: 'Nombre' }], v => api('categorias', { method: 'POST', body: v }));
+  if (a === 'nuevoAmb') pedir('Nuevo ambiente', [{ k: 'nombre', l: 'Nombre' }, { k: 'tipo', l: 'Tipo', opts: ['laboratorio', 'taller', 'oficina', 'aula'] }, { k: 'responsable', l: 'Responsable' }], v => api('ambientes', { method: 'POST', body: v }));
+  if ((a === 'borrarCat' || a === 'borrarAmb') && confirm('¿Eliminar? Solo se puede si no tiene equipos asignados.')) { await api((a === 'borrarCat' ? 'categorias/' : 'ambientes/') + id, { method: 'DELETE' }); aviso('Eliminado.', 'ok'); ir('catalogos'); }
+  if (a === 'nuevoUsr') pedir('Nuevo usuario', [{ k: 'nombre', l: 'Nombre' }, { k: 'email', l: 'Correo', type: 'email' }, { k: 'password', l: 'Contraseña (mínimo 8)', type: 'password' }, { k: 'rol', l: 'Rol', opts: Object.keys(ROLES).map(r => ({ v: r, t: ROLES[r] })) }], v => api('usuarios', { method: 'POST', body: v }));
+  if (a === 'rol') pedir('Cambiar rol', [{ k: 'rol', l: 'Nuevo rol', opts: Object.keys(ROLES).map(r => ({ v: r, t: ROLES[r] })) }], v => api(`usuarios/${id}/rol`, { method: 'PATCH', body: v }));
+}));
+mostrar();
+</script>
+</body>
+</html>
