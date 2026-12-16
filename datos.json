@@ -876,6 +876,15 @@
                   "archivo": "Informe_12_Tema_12.pdf"
                 }
               ]
+            },
+            {
+              "nombre": "ACTIVIDAD 2: Infografías",
+              "actividades": [
+                {
+                  "nombre": "INFOGRAFIA TEMA 1",
+                  "archivo": "Infografia_Tema_01.html"
+                }
+              ]
             }
           ]
         },
