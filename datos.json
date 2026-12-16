@@ -823,6 +823,10 @@
                 {
                   "nombre": "INFOGRAFIA 1",
                   "archivo": "Infografia_1_1_Que_es_Tuning.html"
+                },
+                {
+                  "nombre": "INFOGRAFIA 2",
+                  "archivo": "Infografia_1_2_Procesamiento_Consultas.html"
                 }
               ]
             }
