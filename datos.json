@@ -840,6 +840,10 @@
                 {
                   "nombre": "INFOGRAFIA ACT.1",
                   "archivo": "Infografia_Modulo_01_SQL_Server.html"
+                },
+                {
+                  "nombre": "INFOGRAFIA ACTI.2",
+                  "archivo": "Infografia_Modulo_02_SQL_Server.html"
                 }
               ]
             }
