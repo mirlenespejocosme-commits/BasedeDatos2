@@ -988,11 +988,15 @@
           "descripcion": "Sustentación Final e Integración del  Proyecto de la Asignatura.",
           "carpetas": [
             {
-              "nombre": "Trabajos",
+              "nombre": "PROYECTO FINAL",
               "actividades": [
                 {
                   "nombre": "Proyecto integrador: Inventario con MongoDB",
                   "archivo": "https://github.com/mirlenespejocosme-commits/BasedeDatos2/tree/main/Base_de_datos_final/inventario%202"
+                },
+                {
+                  "nombre": "INFORME_PROYECTO_INTEGRADOR",
+                  "archivo": "Informe_Proyecto_Integrador.docx"
                 }
               ]
             }
